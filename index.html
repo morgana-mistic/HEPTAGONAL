@@ -4,110 +4,206 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Pirámide Heptagonal | Morgana</title>
 
 <style>
 :root {
   --cobre: #a87548;
-  --oscuro: #34302b;
-  --papel: #f7f4ed;
-  --texto: #514b43;
-  --linea: #ded5c7;
+  --cobre-claro: #d9bd9a;
+  --oscuro: #302c27;
+  --papel: #f7f3eb;
+  --texto: #51483e;
+  --borde: #e1d7c9;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
   background: var(--papel);
   color: var(--texto);
   font-family: Georgia, serif;
-  line-height: 1.7;
+  font-size: 19px;
+  line-height: 1.75;
 }
 
 header {
-  text-align: center;
-  padding: 35px 20px 25px;
   background: var(--oscuro);
-  color: #f5ead9;
+  color: #f4e8d6;
+  text-align: center;
+  padding: 38px 20px;
 }
 
 .marca {
-  color: #d0a77e;
-  font-family: Arial, sans-serif;
-  font-size: 11px;
+  color: var(--cobre-claro);
+  font: 13px Arial, sans-serif;
   letter-spacing: 3px;
 }
 
 h1 {
-  font-size: 30px;
+  font-size: 38px;
   font-weight: normal;
-  margin: 22px 0 5px;
+  margin: 20px 0 5px;
 }
 
 .subtitulo {
-  font-size: 15px;
-  color: #d7c8b5;
+  color: #d8c8b5;
+  font-size: 18px;
 }
 
 main {
-  max-width: 680px;
+  width: 92%;
+  max-width: 1000px;
   margin: auto;
-  padding: 25px 20px 50px;
+  padding: 35px 15px 65px;
 }
 
-.foto {
-  width: 100%;
-  max-width: 360px;
-  display: block;
-  margin: 0 auto 25px;
-  border-radius: 5px;
+.intro {
+  text-align: center;
+  margin-bottom: 30px;
 }
 
-h2 {
-  color: var(--oscuro);
-  font-size: 21px;
+.intro h2 {
   font-weight: normal;
-  margin-top: 30px;
-  border-bottom: 1px solid var(--linea);
-  padding-bottom: 8px;
+  font-size: 27px;
+  color: var(--oscuro);
 }
 
-p {
+.intro p {
+  max-width: 650px;
+  margin: auto;
+}
+
+.menu {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 30px;
+}
+
+.menu button {
+  border: 1px solid var(--borde);
+  border-left: 5px solid var(--cobre);
+  border-radius: 10px;
+  background: white;
+  color: var(--oscuro);
+  padding: 23px 18px;
+  text-align: left;
+  cursor: pointer;
+  font-family: Georgia, serif;
+  transition: 0.2s;
+}
+
+.menu button:hover {
+  background: #eee5d8;
+  transform: translateY(-3px);
+}
+
+.icono {
+  display: block;
+  font-size: 30px;
+  margin-bottom: 7px;
+}
+
+.menu strong {
+  display: block;
+  font-size: 20px;
+}
+
+.menu small {
+  display: block;
+  font-size: 15px;
+  color: #76685a;
+  margin-top: 4px;
+}
+
+.seccion {
+  display: none;
+  animation: aparecer 0.3s ease;
+}
+
+.seccion.activa {
+  display: block;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.seccion h2 {
+  font-size: 29px;
+  font-weight: normal;
+  color: var(--oscuro);
+  border-bottom: 1px solid var(--borde);
+  padding-bottom: 12px;
+}
+
+.seccion h3 {
+  color: #805735;
+  font-size: 21px;
+  margin-top: 30px;
+}
+
+.volver {
+  background: var(--oscuro);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 13px 22px;
   font-size: 16px;
+  cursor: pointer;
+  margin-bottom: 25px;
+}
+
+.volver:hover {
+  background: var(--cobre);
+}
+
+.tarjeta {
+  background: white;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  padding: 20px;
+  margin: 18px 0;
 }
 
 .destacado {
-  border-left: 3px solid var(--cobre);
-  padding: 12px 17px;
-  background: #eee8dc;
-  margin: 20px 0;
+  background: #eee5d8;
+  border-left: 4px solid var(--cobre);
+  padding: 18px 22px;
+  margin: 25px 0;
 }
 
 .paso {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
   background: white;
-  border: 1px solid var(--linea);
-  border-radius: 8px;
-  padding: 14px 17px;
-  margin: 12px 0;
+  border: 1px solid var(--borde);
+  border-radius: 9px;
+  padding: 17px;
+  margin: 13px 0;
 }
 
 .numero {
-  color: var(--cobre);
-  font-weight: bold;
+  background: #ead9c4;
+  color: #704a2c;
+  border-radius: 50%;
+  min-width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
   font-family: Arial, sans-serif;
-  margin-right: 8px;
+  font-weight: bold;
 }
 
 details {
   background: white;
-  border: 1px solid var(--linea);
-  border-radius: 8px;
+  border: 1px solid var(--borde);
+  border-radius: 9px;
+  padding: 17px 20px;
   margin: 12px 0;
-  padding: 13px 16px;
 }
 
 summary {
@@ -117,18 +213,41 @@ summary {
 }
 
 footer {
-  text-align: center;
   background: var(--oscuro);
-  color: #d7c8b5;
-  padding: 25px 15px;
-  font-size: 13px;
+  color: #d8c8b5;
+  text-align: center;
+  padding: 30px 15px;
+  font-size: 15px;
 }
 
 footer strong {
-  color: #d0a77e;
-  letter-spacing: 2px;
+  color: var(--cobre-claro);
+  letter-spacing: 3px;
 }
 
+@media(max-width: 600px) {
+  body { font-size: 18px; }
+
+  header { padding: 30px 15px; }
+
+  h1 { font-size: 30px; }
+
+  main {
+    width: 100%;
+    padding: 25px 17px 45px;
+  }
+
+  .menu {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .menu button {
+    padding: 19px;
+  }
+
+  .seccion h2 { font-size: 25px; }
+}
 </style>
 </head>
 
@@ -136,128 +255,395 @@ footer strong {
 
 <header>
   <div class="marca">MORGANA · TECNOLOGÍAS DEL ESPÍRITU</div>
-
   <h1>Pirámide Heptagonal</h1>
-
-  <div class="subtitulo">
-    Guía sencilla de utilización
-  </div>
+  <div class="subtitulo">Guía práctica de utilización</div>
 </header>
 
 <main>
 
-  <!-- FOTO DEL PRODUCTO -->
-  <img class="foto"
-       src=""
-       alt="Pirámide heptagonal artesanal">
+<!-- INICIO -->
 
-  <div class="destacado">
-    Una pequeña estructura geométrica con distintas
-    posibilidades de aplicación en prácticas de
-    radiestesia y radiónica.
-  </div>
+<div id="inicio" class="seccion activa">
 
-  <h2>¿Qué es la pirámide heptagonal?</h2>
-
-  <p>
-    Es una pirámide de siete caras triangulares y base
-    heptagonal, basada en un diseño atribuido al
-    radiestesista J. Thijs, publicado en 1962.
-  </p>
-
-  <p>
-    Este modelo fue concebido para trabajar sobre el
-    entorno, especialmente en aplicaciones relacionadas
-    con la armonización mental y ambiental.
-  </p>
-
-  <h2>¿Cómo se utiliza?</h2>
-
-  <p>
-    Su aplicación más sencilla consiste en colocarla
-    en el espacio donde deseas trabajar.
-  </p>
-
-  <div class="paso">
-    <span class="numero">01.</span>
-    Elige un lugar estable, sobre una mesa, estante
-    o superficie despejada.
-  </div>
-
-  <div class="paso">
-    <span class="numero">02.</span>
-    Coloca la pirámide en posición vertical,
-    con su vértice hacia arriba.
-  </div>
-
-  <div class="paso">
-    <span class="numero">03.</span>
-    Déjala ubicada en el espacio elegido.
-    Puedes observar y registrar tus experiencias
-    con diferentes ubicaciones y tiempos de exposición.
-  </div>
-
-  <h2>¿Se puede trabajar con testigos?</h2>
-
-  <p>
-    Sí. En la modalidad descrita para este diseño,
-    se puede introducir en el interior un pequeño
-    testigo: un papel con un nombre, una fotografía,
-    un símbolo o un gráfico relacionado con el
-    propósito del trabajo.
-  </p>
-
-  <p>
-    El testigo funciona como elemento representativo
-    de aquello sobre lo que se desea trabajar.
-  </p>
-
-  <h2>Otras posibilidades</h2>
-
-  <details>
-    <summary>Trabajo con péndulo</summary>
+  <div class="intro">
+    <h2>¡Bienvenido!</h2>
     <p>
-      Puede incorporarse a procedimientos de
-      investigación radiestésica junto con un
-      testigo y un gráfico de trabajo.
+      En esta pequeña guía encontrarás información
+      sobre la pirámide heptagonal, sus posibilidades
+      de utilización y algunos conceptos básicos
+      para comenzar a experimentar.
     </p>
-  </details>
+  </div>
 
-  <details>
-    <summary>Uso con gráficos radiónicos</summary>
-    <p>
-      Puede explorarse su utilización conjunta
-      con gráficos y otros elementos empleados
-      en prácticas radiónicas.
-    </p>
-  </details>
+  <div class="menu">
 
-  <details>
-    <summary>Experimentación con acumuladores</summary>
-    <p>
-      La documentación original contempla la
-      posibilidad de conectarla a un acumulador
-      de orgón mediante conexiones de cobre.
-      Esta modalidad requiere conocimientos
-      específicos de montaje.
-    </p>
-  </details>
+    <button onclick="mostrar('conceptos')">
+      <span class="icono">◈</span>
+      <strong>Conceptos básicos</strong>
+      <small>¿Qué son la radiestesia y la radiónica?</small>
+    </button>
 
-  <h2>Una última recomendación</h2>
+    <button onclick="mostrar('glosario')">
+      <span class="icono">▤</span>
+      <strong>Pequeño glosario</strong>
+      <small>Palabras que necesitas conocer.</small>
+    </button>
 
-  <p>
-    La radiestesia y la radiónica ofrecen diferentes
-    métodos de trabajo y experimentación.
-    Lleva un registro de tus prácticas y observa
-    las variaciones que encuentres.
-  </p>
+    <button onclick="mostrar('piramide')">
+      <span class="icono">△</span>
+      <strong>La pirámide</strong>
+      <small>Origen, diseño y características.</small>
+    </button>
+
+    <button onclick="mostrar('ambiente')">
+      <span class="icono">⌂</span>
+      <strong>Uso ambiental</strong>
+      <small>Dónde y cómo colocarla.</small>
+    </button>
+
+    <button onclick="mostrar('testigo')">
+      <span class="icono">◎</span>
+      <strong>Uso con testigos</strong>
+      <small>Cómo preparar un trabajo.</small>
+    </button>
+
+    <button onclick="mostrar('pendulo')">
+      <span class="icono">◇</span>
+      <strong>Péndulo y gráficos</strong>
+      <small>Otras posibilidades de utilización.</small>
+    </button>
+
+  </div>
+</div>
+
+<!-- CONCEPTOS -->
+
+<div id="conceptos" class="seccion">
+<button class="volver" onclick="mostrar('inicio')">← Volver al inicio</button>
+
+<h2>Conceptos básicos</h2>
+
+<h3>¿Qué es la radiestesia?</h3>
+
+<p>
+La radiestesia es una práctica que utiliza instrumentos
+como el péndulo y las varillas para realizar consultas
+y exploraciones a través de sus movimientos.
+</p>
+
+<p>
+El practicante interpreta esos movimientos según
+un código de respuestas establecido previamente.
+</p>
+
+<div class="destacado">
+  <strong>En pocas palabras:</strong>
+  la radiestesia se utiliza para consultar y explorar
+  mediante instrumentos como el péndulo.
+</div>
+
+<h3>¿Qué es la radiónica?</h3>
+
+<p>
+La radiónica es un sistema de trabajo que utiliza
+dispositivos, gráficos, símbolos y elementos
+representativos en procedimientos de emisión,
+armonización e intención.
+</p>
+
+<div class="destacado">
+  <strong>La diferencia:</strong>
+  la radiestesia permite consultar; la radiónica
+  propone trabajar mediante dispositivos y sistemas
+  específicos.
+</div>
+</div>
+
+<!-- GLOSARIO -->
+
+<div id="glosario" class="seccion">
+<button class="volver" onclick="mostrar('inicio')">← Volver al inicio</button>
+
+<h2>Pequeño glosario</h2>
+
+<p>
+Algunas palabras que encontrarás en las instrucciones
+y en la práctica de la radiónica.
+Toca cada término para conocer su significado.
+</p>
+
+<details>
+<summary>Péndulo</summary>
+<p>Instrumento suspendido de un hilo o cadena,
+utilizado en radiestesia para realizar consultas.</p>
+</details>
+
+<details>
+<summary>Testigo</summary>
+<p>Elemento que representa aquello sobre lo que
+se desea trabajar. Puede ser una fotografía,
+un nombre escrito o un objeto.</p>
+</details>
+
+<details>
+<summary>Emisión</summary>
+<p>En radiónica, procedimiento mediante el cual
+se dirige una intención o información hacia
+un objetivo.</p>
+</details>
+
+<details>
+<summary>Gráfico radiónico</summary>
+<p>Diseño geométrico o simbólico utilizado
+como parte de un procedimiento radiónico.</p>
+</details>
+
+<details>
+<summary>Testar</summary>
+<p>Consultar o realizar una comprobación mediante
+el péndulo.</p>
+</details>
+
+<details>
+<summary>Polaridad</summary>
+<p>Clasificación de una respuesta o condición
+como positiva, negativa o neutra, según el
+método utilizado.</p>
+</details>
+
+<details>
+<summary>Norte magnético</summary>
+<p>Dirección hacia la que apunta el extremo norte
+de una brújula. No coincide exactamente con
+el norte geográfico.</p>
+</details>
+
+<details>
+<summary>Orientación</summary>
+<p>Dirección o posición en la que se coloca
+un dispositivo.</p>
+</details>
+
+<details>
+<summary>Tiempo de exposición</summary>
+<p>Tiempo durante el cual se mantiene un elemento
+en una determinada disposición de trabajo.</p>
+</details>
+
+<details>
+<summary>Acumulador de orgón</summary>
+<p>Dispositivo inspirado en las propuestas de
+Wilhelm Reich, al que se atribuye la acumulación
+de orgón.</p>
+</details>
+
+</div>
+
+<!-- PIRAMIDE -->
+
+<div id="piramide" class="seccion">
+<button class="volver" onclick="mostrar('inicio')">← Volver al inicio</button>
+
+<h2>La pirámide heptagonal</h2>
+
+<p>
+Este modelo de pirámide tiene una base de siete lados
+y siete caras triangulares que convergen en un vértice.
+</p>
+
+<p>
+Su diseño se atribuye al radiestesista J. Thijs,
+quien publicó un trabajo sobre esta geometría
+en la revista francesa La Radiesthésie pour tous,
+en noviembre de 1962.
+</p>
+
+<h3>¿Para qué se utiliza?</h3>
+
+<p>
+La documentación del modelo describe aplicaciones
+de armonización ambiental, trabajo mental y
+utilización conjunta con otros elementos radiónicos.
+</p>
+
+<div class="destacado">
+El diseñador atribuye a este modelo un radio de
+actividad de 3,70 metros. Se trata de una especificación
+tradicional, no de una distancia experimental
+independientemente demostrada.
+</div>
+
+<h3>Una particularidad de esta versión</h3>
+
+<p>
+Esta pirámide está confeccionada artesanalmente
+en cartón. Algunas unidades pueden incorporar
+elementos de cobre en su interior o en el vértice,
+como variantes experimentales de construcción.
+</p>
+
+</div>
+
+<!-- AMBIENTE -->
+
+<div id="ambiente" class="seccion">
+<button class="volver" onclick="mostrar('inicio')">← Volver al inicio</button>
+
+<h2>Uso ambiental</h2>
+
+<p>
+La aplicación más sencilla consiste en colocar
+la pirámide en el espacio donde deseas trabajar.
+</p>
+
+<div class="paso">
+<span class="numero">1</span>
+<div>Elige un lugar estable, como una mesa,
+un estante o una superficie despejada.</div>
+</div>
+
+<div class="paso">
+<span class="numero">2</span>
+<div>Coloca la pirámide en posición vertical,
+con el vértice hacia arriba.</div>
+</div>
+
+<div class="paso">
+<span class="numero">3</span>
+<div>Déjala ubicada en el espacio elegido
+y registra tus observaciones.</div>
+</div>
+
+<p>
+El documento original recomienda comprobar mediante
+radiestesia los tiempos de exposición y las condiciones
+del lugar.
+</p>
+
+</div>
+
+<!-- TESTIGO -->
+
+<div id="testigo" class="seccion">
+<button class="volver" onclick="mostrar('inicio')">← Volver al inicio</button>
+
+<h2>Uso con testigos</h2>
+
+<p>
+Un testigo es un elemento que representa aquello
+sobre lo que se desea trabajar.
+</p>
+
+<h3>¿Qué puedes utilizar?</h3>
+
+<div class="tarjeta">
+<strong>Un nombre escrito</strong>
+<p>El nombre de una persona u objetivo.</p>
+</div>
+
+<div class="tarjeta">
+<strong>Una fotografía</strong>
+<p>Una imagen que represente al objetivo.</p>
+</div>
+
+<div class="tarjeta">
+<strong>Un símbolo o gráfico</strong>
+<p>Un elemento relacionado con el propósito
+del trabajo radiónico.</p>
+</div>
+
+<h3>Procedimiento básico</h3>
+
+<div class="paso">
+<span class="numero">1</span>
+<div>Prepara el testigo correspondiente
+al propósito del trabajo.</div>
+</div>
+
+<div class="paso">
+<span class="numero">2</span>
+<div>Introdúcelo en el interior de la pirámide,
+si la construcción de tu unidad permite acceder
+a su interior.</div>
+</div>
+
+<div class="paso">
+<span class="numero">3</span>
+<div>Deja establecido el propósito del trabajo
+y registra el procedimiento realizado.</div>
+</div>
+
+</div>
+
+<!-- PENDULO -->
+
+<div id="pendulo" class="seccion">
+<button class="volver" onclick="mostrar('inicio')">← Volver al inicio</button>
+
+<h2>Péndulo y gráficos</h2>
+
+<h3>Trabajo con radiestesia</h3>
+
+<p>
+La pirámide puede incorporarse a procedimientos
+de investigación radiestésica junto con un testigo
+y un gráfico de trabajo.
+</p>
+
+<h3>Uso con gráficos radiónicos</h3>
+
+<p>
+Los gráficos son diseños utilizados en diferentes
+sistemas de radiónica. Pueden formar parte de
+procedimientos específicos en combinación
+con otros elementos.
+</p>
+
+<h3>Acumuladores de orgón</h3>
+
+<p>
+La documentación original contempla la conexión
+de la pirámide a un acumulador mediante cables,
+previa identificación radiestésica de los puntos
+de conexión.
+</p>
+
+<div class="destacado">
+Esta última modalidad requiere conocer el diseño
+y las conexiones del acumulador. No improvises
+conexiones eléctricas.
+</div>
+
+</div>
 
 </main>
 
 <footer>
-  <strong>MORGANA</strong>
-  <p>Tecnologías del espíritu</p>
+<strong>MORGANA</strong>
+<p>Tecnologías del espíritu</p>
+Guía de utilización · Pirámide Heptagonal
 </footer>
+
+<script>
+function mostrar(id) {
+  document.querySelectorAll('.seccion').forEach(
+    seccion => seccion.classList.remove('activa')
+  );
+
+  document.getElementById(id).classList.add('activa');
+
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
+}
+</script>
 
 </body>
 </html>
+
+
+  
+  
+
+  
